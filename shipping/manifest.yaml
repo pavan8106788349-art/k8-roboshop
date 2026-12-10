@@ -8,9 +8,9 @@ metadata:
     project: roboshop
     tier: backend
     component: shipping
-  data:  
-   CART_ENDPOINT: "cart:8080"
-   DB_HOST: "mysql"
+data:
+  CART_ENDPOINT: "cart:8080"
+  DB_HOST: "mysql"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -53,11 +53,11 @@ spec:
             periodSeconds: 10
             initialDelaySeconds: 15
           startupProbe:
-           httpGet:
-           path: /healthz
-           port: 8080
-          failureThreshold: 30
-          periodSeconds: 10
+            httpGet:
+              path: /healthz
+              port: 8080
+            failureThreshold: 30
+            periodSeconds: 10
           livenessProbe:
             httpGet:
               path: /health
@@ -66,7 +66,7 @@ spec:
             periodSeconds: 5
           envFrom:
             - configMapRef:
-                name: shippping
+                name: shipping
 ---
 apiVersion: v1
 kind: Service
@@ -87,3 +87,4 @@ spec:
     - protocol: TCP
       port: 8080
       targetPort: 8080
+
