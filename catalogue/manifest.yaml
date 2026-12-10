@@ -1,22 +1,22 @@
+
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: catalogue
   namespace: roboshop
   labels:
-   project: roboshop
-   tier: backend
-   component: catalogue
+    project: roboshop
+    tier: backend
+    component: catalogue
 data:
- MONGO: "true"
- MONGO_URL: "mongodb://mongodb:27017/catalogue"
+  MONGO: "true"
+  MONGO_URL: "mongodb://mongodb:27017/catalogue"
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: catalogue
   namespace: roboshop
-  # these labels are replicaset labels
   labels:
     project: roboshop
     tier: backend
@@ -24,12 +24,10 @@ metadata:
 spec:
   replicas: 1
   selector:
-    # using these labels replica set selects the pod
     matchLabels:
       project: roboshop
       tier: backend
       component: catalogue
-  # This is pod definition, pod is subset of replicaset
   template:
     metadata:
       labels:
@@ -38,35 +36,31 @@ spec:
         component: catalogue
     spec:
       containers:
-      - name: catalogue
-        image: pavankumarsri/catalogue:1.4.0
-        resources:
-         requests:
-          cpu: "100m"
-          memory: "128Mi"
-         limits:
-          cpu: "100m"
-          memory: "128Mi" 
-        readinessProbe:
-          # httpGet:
-          #  path: /health
-          #  port: 8080
-          tcpSocket:
-            port: 8080
-          failureThreshold:2 
-          periodSeconds: 5
-          initialDelaySeconds: 5
-        livenessprobe:
-          httpGet:
-           path: /health
-           port: 8080
-          failureThreshold:2 
-          periodSeconds: 5
-        envFrom:
-        - configMapRef:
-            name: catalogue
+        - name: catalogue
+          image: pavankumarsri/catalogue:1.4.0
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            failureThreshold: 2
+            periodSeconds: 5
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            failureThreshold: 2
+            periodSeconds: 5
+          envFrom:
+            - configMapRef:
+                name: catalogue
 ---
-
 apiVersion: v1
 kind: Service
 metadata:
@@ -86,4 +80,5 @@ spec:
     - protocol: TCP
       port: 8080
       targetPort: 8080
+
  
