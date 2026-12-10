@@ -37,7 +37,8 @@ spec:
     spec:
       containers:
         - name: catalogue
-          image: pavankumarsri/catalogue:1.4.0
+          image: joindevops/catalogue:1.4.0
+          imagepullPolicy: Always
           resources:
             requests:
               cpu: "100m"
