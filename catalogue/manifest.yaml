@@ -40,6 +40,28 @@ spec:
       containers:
       - name: catalogue
         image: pavankumarsri/catalogue:1.4.0
+        resources:
+         requests:
+          cpu: "100m"
+          memory: "128Mi"
+         limits:
+          cpu: "100m"
+          memory: "128Mi" 
+        readinessProbe:
+          # httpGet:
+          #  path: /health
+          #  port: 8080
+          tcpSocket:
+            port: 8080
+          failureThreshold:2 
+          periodSeconds: 5
+          initialDelaySeconds: 5
+        livenessprobe:
+          httpGet:
+           path: /health
+           port: 8080
+          failureThreshold:2 
+          periodSeconds: 5
         envFrom:
         - configMapRef:
             name: catalogue
